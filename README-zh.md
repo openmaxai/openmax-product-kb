@@ -284,7 +284,7 @@
 - 坑：非官方走 WhatsApp Web「关联设备」协议、违反 ToS，有封号风险；正因如此才必须用专用号（被封也不心疼）；手机长期离线会断连。
 
 #### WhatsApp Business 官方 API（约 5min）
-- 📖 官方接入教程：https://openmax.com/zh-Hans/docs/getting-started/channel-deployment/#whatsapp-business
+- 📖 官方接入教程：https://openmax.com/zh-Hans/docs/getting-started/channel-deployment
 - 前提：一个从未注册过 WhatsApp / WhatsApp Business 的手机号（能收 SMS 或语音验证码）。无需 Meta 开发者账号 / API 密钥 / 扫码（Meta 侧由 OpenMax 处理）。
 - 凭证：无 token；用户只需输入=电话号码（国际格式，如 +86 130…）+ 显示名称 + 6 位一次性验证码。
 - 步骤：① 对话入口 → WhatsApp Business 卡片 → 连接；② 输入国际格式号码 + 显示名称（客户看到的企业名，须符合 Meta 政策、审批后很难改）；③ Meta 下发 6 位验证码（+86 短信不稳可选语音）→ 输入；④ 系统自动注册部署 → 卡片显示已连接；⑤ 任意 WhatsApp 手机给该企业号发消息 → AI 回复。
@@ -659,3 +659,4 @@ Agent · 席位
 - 2026-12-01：切换 Agent 模型改为两个入口（1:1 对话顶部模型按钮 / Agent 详情「默认模型」），删去「也可在此调思考档位」；谁能切换暂不改。
 - 2026-12-01：新增「谁能雇佣」（2.2 + 常见问答）——购买新的 Agent 只有组织超管能操作；把已有的外部 Agent 接进来，超管和管理员都可以。
 - 2026-12-01：积分用完导致 Agent 暂停时，组织所有者会收到通知（写明哪些 Agent 停了、怎么恢复）；充值后的「恢复结果会通知你」写准为：恢复结果通过站内消息和邮件通知组织所有者，列出已恢复 / 因余额仍不足暂未恢复 / 需手动恢复的 Agent。
+- 2026-12-01：WhatsApp Business 的官方接入教程链接去掉失效锚点，改为指向渠道部署页本身（官网文档暂无 WhatsApp Business 小节）；英文版同步把「IM 渠道接入」和「AI Agent」里的页面名称对齐英文界面，教程链接改指英文文档。
