@@ -28,7 +28,7 @@
 - 小贴士：首次让它先自我介绍再派活（主动自我介绍 / 建画像是设计行为，非异常）。第一条消息示例："@AI-员工 你好！请介绍一下你自己，并告诉我你能帮我做什么。"
 
 ③ 连接 IM（详 → 「IM 渠道连接」）
-- 支持 12 渠道（国内 飞书 · 企业微信 · 钉钉 · 微信；国际 Lark · Telegram · WhatsApp · Microsoft Teams · Slack · Discord · LINE · Zalo；WhatsApp、Zalo 各含官方 / 个人两种接入）。两种连法：传统后台配置（已支持，填 token / 权限 / 扫码）；对话式快连（已支持企微 / Lark / 飞书 / 钉钉，聊天界面内有引导入口、对话中即可快速连接，其他 IM 渠道陆续支持中）。
+- 支持 12 渠道（国内 飞书 · 企业微信 · 钉钉 · 微信；国际 Lark · Telegram · WhatsApp · Microsoft Teams · Slack · Discord · LINE · Zalo；WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入；Zalo 含官方 / 个人两种接入）。两种连法：传统后台配置（已支持，填 token / 权限 / 扫码）；对话式快连（已支持企微 / Lark / 飞书 / 钉钉，聊天界面内有引导入口、对话中即可快速连接，其他 IM 渠道陆续支持中）。
 - 完成标志：该 IM 里 @ Agent 有回应（各渠道具体耗时见「3 连接 IM 渠道」的渠道对照表，不在此重复）。
 
 ④ 与 Agent 聊天 · 发起高质量任务（详 → 「项目和任务」）
@@ -158,7 +158,7 @@
 ## 3 IM 渠道连接
 
 - 回答口径（重要）：客户说「帮我连 XX」时，直接按最快的方式来、不要罗列方案 123。企业微信 / 飞书 / 钉钉 / Lark 这 4 个渠道 agent 自带对话式快连能力——客户一提出，agent 就直接发起快连：先请用户点击确认，agent 随即发出二维码，用户扫码即完成连接，无需进后台。其余渠道再走后台配置。
-- 支持渠道（12）：国内 飞书 · 企业微信 · 钉钉 · 微信；国际 Lark · Telegram · WhatsApp · Microsoft Teams · Slack · Discord · LINE · Zalo。其中 WhatsApp、Zalo 各含官方 / 个人两种接入。
+- 支持渠道（12）：国内 飞书 · 企业微信 · 钉钉 · 微信；国际 Lark · Telegram · WhatsApp · Microsoft Teams · Slack · Discord · LINE · Zalo。WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入（WhatsApp Business API 暂不支持）；Zalo 含官方 / 个人两种接入。
 - 两种连接方式：
   - ① 传统后台配置（现已支持）——在后台填 token / 授权 / 扫码，下方分渠道逐步讲的就是这种。
   - ② 对话式快连（现已支持·飞书 / 钉钉 / Lark / 企业微信）——不用进后台、不用手动填凭证，直接在对话里完成：
@@ -185,7 +185,6 @@
 | Lark | 对话式快连 / 扫码 | ~2min | 否（扫码） | ✅ Add Bot |
 | Telegram | BotFather 建 Bot 填 Token | 5–8min | Bot Token | ✅ 拉进群即可 |
 | WhatsApp 个人版 | 扫码（专用副号） | ~5min | 否（扫码） | ✅ |
-| WhatsApp Business | 手机号 + 验证码 | ~5min | 否（收码） | ❌ 仅 1:1 |
 | Teams | Azure 建 Bot（最重） | 15–20min | 4 项凭证 | 频道智能模式 |
 | Slack | AI agent 模板建 App | 3–5min | 2 个 Token | ✅ 频道 |
 | Discord | 建 Bot 开 Intent | ~8min | Bot Token | ✅ 服务器 |
@@ -271,8 +270,8 @@
 - 群聊：把 Bot 加进 Telegram 群组即可，群内成员都能与 AI 对话（无需额外白名单）。
 - 常见坑：① Bot 不回复 → 查 Token 是否正确、到 Workspace 看连接状态；② 回复很慢 → 查网络（Telegram 需稳定网络）；③ 想换 Bot → 在 Workspace 断开旧连接、建新 Bot 后重新绑定。Token 等同密码，切勿泄露。
 
-### WhatsApp（两种接入，按需求二选一）
-两条线各自独立，选型先问客户两点「要不要群聊」「有没有干净的空号」：个人版（扫码·非官方）适合要群聊或没有干净空号的场景，但有封号风险；Business 官方 API 更稳、受 Meta 支持，但只支持 1:1 私信、不支持群。
+### WhatsApp（扫码接入）
+WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入。WhatsApp Business API 暂不支持。
 
 #### WhatsApp 个人版（非官方 · 扫码 · 约 5min）
 - 📖 官方接入教程：https://openmax.com/zh-Hans/docs/getting-started/channel-deployment/#whatsapp
@@ -283,15 +282,6 @@
 - 群聊 / 白名单：默认只有 Owner 可对话；想放开有两种模式——Allowlist（只放指定号码）/ Open（所有人）。改法：跟 Agent 说一句即可，例如「允许所有同事私聊你」「开启本群」「把私聊改成 Allowlist / Open」。
 - 拉 Agent 进群：Agent 暂时不能通过群邀请链接进群，请群管理员直接把 Agent 的号码加进群。
 - 坑：非官方走 WhatsApp Web「关联设备」协议、违反 ToS，有封号风险；正因如此才必须用专用号（被封也不心疼）；手机长期离线会断连。
-
-#### WhatsApp Business 官方 API（约 5min）
-- 📖 官方接入教程：https://openmax.com/zh-Hans/docs/getting-started/channel-deployment
-- 前提：一个从未注册过 WhatsApp / WhatsApp Business 的手机号（能收 SMS 或语音验证码）。无需 Meta 开发者账号 / API 密钥 / 扫码（Meta 侧由 OpenMax 处理）。
-- 凭证：无 token；用户只需输入=电话号码（国际格式，如 +86 130…）+ 显示名称 + 6 位一次性验证码。
-- 步骤：① 对话入口 → WhatsApp Business 卡片 → 连接；② 输入国际格式号码 + 显示名称（客户看到的企业名，须符合 Meta 政策、审批后很难改）；③ Meta 下发 6 位验证码（+86 短信不稳可选语音）→ 输入；④ 系统自动注册部署 → 卡片显示已连接；⑤ 任意 WhatsApp 手机给该企业号发消息 → AI 回复。
-- Owner：第一个给企业号发私聊的用户 = Owner（始终完整访问，不受策略限制）。
-- 群聊 / 白名单：官方 Cloud API 仅支持 1:1 私信，不支持群（要群请用 WhatsApp 个人版）；访问默认仅 Owner，想放开跟 Agent 说一句即可，例如「允许所有同事私聊你」「把私聊改成 Allowlist / Open」。
-- 常见坑：收不到码 → 重试 / 改语音（+86 短信常不稳）；「号码已被使用」→ 该号不能已注册过 WhatsApp，先在原处注销（WhatsApp → 设置 → 账号 → 删除账号）再试；向导中途关闭 → 进度已存，再点连接从断处继续；长期未联系收不到回复 → 24 小时客服窗口已关，让客户发条新消息重开，窗口外只能发审核过的模板消息；别人聊不了 → 默认仅 Owner，跟 Agent 说一句即可，例如「允许所有同事私聊你」。
 
 ### Microsoft Teams（企业级 · 最重，约 15–20min）
 - 📖 官方接入教程（强烈建议对照操作）：https://openmax.com/zh-Hans/docs/getting-started/channel-deployment/#ms-teams —— 本渠道步骤最多，卡住时优先看官方图文教程。
@@ -549,8 +539,8 @@ Agent · 席位
 
 渠道 · 集成
 - "怎么把员工接到飞书 / 企微 / 微信？" → 后台配置和"对话式快连"都支持——飞书 / Lark / 企微 / 钉钉可直接跟 Agent 说一句就扫码连上，其他渠道走后台填凭证。
-- "能建群让大家一起用吗？" → 大多数渠道支持群聊（把 bot 拉进群 / @ 它）；WhatsApp Business 官方 API 只支持 1:1、要群请用 WhatsApp 个人版。
-- "WhatsApp / Zalo 会不会封号？" → 官方接入（WhatsApp Business、Zalo 官方）不会；个人版是非官方协议、有封号风险，务必用专用副号、勿用主号。
+- "能建群让大家一起用吗？" → 大多数渠道支持群聊（把 bot 拉进群 / @ 它）。
+- "WhatsApp / Zalo 会不会封号？" → Zalo 官方接入不会；WhatsApp 扫码接入和 Zalo 个人版走的是非官方协议、有封号风险，务必用专用副号、勿用主号。WhatsApp Business API 暂不支持。
 - "能连我的 CRM / Notion / 其他系统吗？" → 平台内置 1000+ 应用连接器，在「连接器」点一下、按提示授权一次建好连接，再在连接上点「授权给 Agent」即可用，无需研发对接（Notion 等已验证可用；各类 CRM 等主流工具持续接入，具体以官方目录为准）；目录里没有的可自建自定义连接器（粘贴一段 JSON 清单，界面和后端都没有限定只有管理员才能加）。
 - "支持 MCP（Model Context Protocol）吗？" → 可以在添加自定义连接器时选「MCP 服务器」接入（填 https 地址）。接好后显示「活跃」只表示保存成功，能不能用，请让 Agent 实际调用一次确认。目录外的其他系统走自定义连接器（粘贴 JSON 清单）接入（详见「集成 / 应用连接器」「使用限制」）。
 - "浏览器插件里怎么给 Agent 传文件？网页上下载的文件会自动给 Agent 吗？" → 在插件里可以点「+」、拖拽或粘贴添加附件，常见文件都支持（Excel、CSV、PDF、图片等）。每条消息都能带附件，任务进行中追加的消息也可以；每条最多 8 项（页面上选中的文字引用也算 1 项），合计约 5 MB。网页上下载的文件目前不会自动交给 Agent，需要再手动上传一次；自动回传在规划中，暂无上线时间。
@@ -689,3 +679,4 @@ Agent · 席位
 - 2026-12-01：订阅、积分、账单页面和相关设置（套餐、续费、自动充值、单个 Agent 积分上限、Agent 磁盘加购）只有超级管理员能操作——「角色与权限」补一句；取消订阅、升级 / 降级、管理支付方式、下载 Invoice、Agent 磁盘加购的操作人由「组织所有者 / Owner」写准为超级管理员。
 - 2026-12-01：新增「按 Agent 看用量」（第 5 节 + Q&A）——账户 → 订阅 →「Agent 使用概览」按 Agent 列出规格、来源、在线 / 休眠时长、每月上限、本周期已用、进度、每日上限，可按名称搜索；账户 → 积分 →「积分使用明细」有 Agent 一列，只显示当月、不能按 Agent 筛选；两处都只有超级管理员能看到；其他时间段问你的 Agent。
 - 2026-12-01：Q&A 新增浏览器插件的敏感页面保护——默认禁止操作结账 / 支付 / 账单页面、支付服务、银行和券商、加密货币交易所、账号安全 / 密码 / 两步验证 / API Key 页面、注销账号页面；可在「设置 → 站点权限」给具体网站设禁止 / 只读 / 允许（1 天、7 天、30 天或永久），自己设的规则优先于默认规则。
+- 2026-12-01：WhatsApp 改为「支持个人号和 WhatsApp Business App 号码，扫码接入」，WhatsApp Business API 暂不支持——删去 WhatsApp Business 官方 API 的接入步骤、速查表一行和 Q&A 里「官方接入不会封号 / 只支持 1:1」的说法（快速开始、IM 渠道连接、Q&A）；扫码接入部分不变。
