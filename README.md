@@ -442,7 +442,7 @@ Plans (all include: full core Workspace features · cross-platform IM channels �
 
 ### Account & Settings / Data Migration
 - Login methods: Google one-click login / email verification code. Using a company account (not a temporary account) is recommended — it ensures Agent data and configurations are properly attributed, with no migration needed if you switch to a paid plan.
-- Mobile: The Workspace is mobile-optimized for phone browsers. A native mobile app and desktop client are in development.
+- Mobile: The Workspace is mobile-optimized for phone browsers. There is currently no mobile or desktop app; on a phone, open Workspace in the browser. No release date yet.
 - Account operations:
   - Transfer ownership: A standard product feature — after transfer, the Agent's data and configuration are unaffected (memory is tied to the Agent instance, not the organization owner).
   - Change email / update domain: The specific process and its impact on channel connections and subscriptions should be confirmed with customer support (not hardcoded here from memory).
@@ -680,3 +680,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-01: Added "Viewing usage per Agent" (section 5 + Q&A) — Account → Subscription → "Agent usage" lists each Agent's tier, source, online / sleep hours, monthly limit, usage this cycle, progress and daily limit, searchable by name; Account → Credits → "Credit usage details" has an Agent column, current month only and not filterable by Agent; both are Super Admin only; for other periods, ask your Agent.
 - 2026-12-01: Q&A — added the browser extension's sensitive-page protection: actions on checkout / payment / billing pages, payment services, banks and brokers, crypto exchanges, account security / password / two-factor authentication / API key pages and account deletion pages are blocked by default; in "Settings → Site permissions" you can set a site to deny / read-only / allow (1 day, 7 days, 30 days or permanently), and your own rules override the defaults.
 - 2026-12-01: WhatsApp now reads "supports personal numbers and WhatsApp Business App numbers, connected by scanning a QR code"; the WhatsApp Business API is not supported yet — removed the WhatsApp Business official API setup steps, its quick-reference table row and the Q&A claims about it ("official integration won't get banned" / "1:1 only") (Quick start, IM Channel Connections, Q&A); the QR-code connection section is unchanged.
+- 2026-12-01: "Mobile" now reads: there is currently no mobile or desktop app — on a phone, open Workspace in the browser; no release date yet. Replaces "a native mobile app and desktop client are in development".
