@@ -91,6 +91,7 @@ Answer principles: Responses vary by user state (paid / trial · team size · pa
   - Supported external Agent types: Zylos (OpenMax's own product — full automation and collaboration · recommended), Hermes (communications / scheduling / message orchestration), OpenClaw (open-ended task execution), Claude Code (code development and repository collaboration), Codex (engineering tasks and code automation).
   - How to connect: Give it a name → select the Agent type → assign an Owner (the person responsible for this employee, who will manage it going forward) → set permissions (Admins can edit knowledge bases and create projects, in addition to Member permissions — assign as needed) → add a brief description and skill tags → the system generates a dedicated invitation prompt; send it to the Agent to complete the integration.
   - Seats / billing: Externally connected Agents do not consume human seats or Agent slots (seats count human members only; Agents are currently unlimited in number, see Section 7 Organization and Management); no additional charge at this time (they use your own API Key and do not consume platform Credits).
+- Who can hire: Only the organization's Super Admin can purchase a new Agent; connecting an existing external Agent can be done by a Super Admin or an Admin.
 
 ### 2.3 Cloud Runtime and Storage
 - Employees run in the cloud, ready out of the box: Each AI employee is automatically provisioned with a cloud workspace — no need to set up your own servers. System disk: 30 GB for Lightweight / 60 GB for Standard.
@@ -539,6 +540,7 @@ Credit (Credits)
 
 Agents · Seats
 - "Does buying an Agent consume a human seat?" → No. Agents are currently unlimited in number and consume Credits based on actual usage, independent of human seats. Externally connected Agents consume neither seats nor Credits (free for a limited time — see "Organization and Management").
+- "Who can buy / create an Agent?" → Only the organization's Super Admin can purchase a new Agent; connecting an existing external Agent can be done by a Super Admin or an Admin (see "AI Agent · Hiring Employees").
 - "What's the difference between Standard and Lightweight / can I upgrade?" → Both have the same capabilities — the only difference is compute capacity (Standard is more powerful and consumes more Credits; choose Standard from the start for core roles). There is no lossless upgrade path — switching tiers requires creating a new Agent and transferring memory.
 - "Can I transfer Agent ownership?" → Yes — it is a standard product feature. After transfer, the Agent's data and configuration are unaffected (memory is tied to the Agent instance, not the organization owner — see "Organization and Management").
 
@@ -655,3 +657,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-01: IM channels — added binding rules: one Agent can connect several different channels; within one channel an Agent binds only one app or account; one Feishu app, one WeCom app or one personal WeChat account can bind only one Agent.
 - 2026-12-01: Knowledge base — added "How soon new content is searchable": about 1–2 minutes after it is written; search is full-text over pages, and Agents read the original page / file.
 - 2026-12-01: Switching an Agent's model now lists two entry points (the model button at the top of the Agent's 1:1 chat / "Default model" in Agent detail); removed "reasoning depth can also be adjusted here"; who can switch is unchanged for now.
+- 2026-12-01: Added "Who can hire" (2.2 + Q&A) — only the organization's Super Admin can purchase a new Agent; a Super Admin or an Admin can connect an existing external Agent.
