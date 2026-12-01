@@ -499,7 +499,7 @@ How to use Projects (three things):
 
 - Core customer-facing statement: Data is data, AI is AI (customer data is not used to train models); all data in transit is TLS-encrypted.
 
-- Deployment: The current standard product is public cloud SaaS. For private deployment / hybrid deployment → contact Sales / Technical team for evaluation.
+- Deployment: The current standard product is public cloud SaaS, deployed mainly on Google Cloud in Singapore; files have an off-site disaster-recovery copy, also within Google Cloud's Asia-Pacific region (do not say "data is stored only in Singapore"). For private deployment / hybrid deployment → contact Sales / Technical team for evaluation.
 
 > ⚠️ Security and compliance are highly sensitive topics. Certification status, sub-processor lists, private deployment / compliance documentation (SOC2 reports / DPA / GDPR, etc.) must always be escalated to Sales + Technical team for formal materials — do not independently provide status updates or draw conclusions in customer-facing responses. For certification status, use only the standard wording: **"SOC 2 Type I completed; for the latest status of other certifications (SOC 2 Type II, ISO, etc.), please contact Sales"**. Do not mention ISO 27701, and do not give progress or dates for any other certification.
 
@@ -664,3 +664,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-01: Agent tiers — Lightweight can be upgraded to Standard (not self-serve; contact us and our operations team does it), and there is no tier above Standard (Quick start, 2.1, Q&A); replaces "no lossless upgrade, create a new Standard Agent and transfer memory".
 - 2026-12-01: Alipay — the international edition is priced in USD; Alipay charges in RMB and the actual RMB amount is as shown on the Alipay payment page (Quick start, Plans · payment methods).
 - 2026-12-01: Updated the "Can I get an invoice?" Q&A — on the international edition, the organization Owner downloads Invoices for online payments under "Account → Billing" (fill in billing details once, then every payment is invoiced automatically; dates in UTC; not emailed; the old "Receipts" column is removed); USD payments are collected by OPENMAX PTE. LTD. with no Chinese 6% VAT, and invoices for Singapore customers do not add 9% GST; Chinese VAT special invoices add 6% VAT on top of the plan price, borne by the customer. Replaces "platform receipts are still available".
+- 2026-12-01: Security and Compliance "Deployment" — added the data region: deployed mainly on Google Cloud in Singapore, with an off-site disaster-recovery copy of files also within Google Cloud's Asia-Pacific region; do not say "data is stored only in Singapore".
