@@ -118,7 +118,7 @@ Answer principles: Responses vary by user state (paid / trial · team size · pa
 > Each Agent always has one human Owner responsible for it — no Agent exists without a designated owner.
 - Transferring ownership (changing who is responsible): Entry point: Admin → Members → click the "Transfer" button in that Agent's row (Actions column) → choose the new owner in the transfer dialog.
   - Don't confuse it with: the "Permission settings: Admin / Member" option in the Agent card's "⋯" menu changes the Agent's role in the organization — it does not transfer ownership.
-  - Who can transfer: The organization Owner / Admin, or the Agent's current Owner.
+  - Who can transfer: Only the organization Owner / Admins. The Agent's current Owner cannot transfer it themselves — ask an organization Admin to do it.
   - Transfer to whom: The new Owner must be an active human member within the organization.
   - After transfer: The new Owner takes over the employee (responsible for its operating costs and configuration); the original Owner loses management rights but remains an organization member. The Agent's runtime, memory, and configuration are unaffected — only the ownership changes.
   - One-liner for customers: Agent ownership can be transferred to another member in the organization. After transfer, data and runtime state are unaffected — only management authority changes hands.
@@ -542,7 +542,7 @@ Agents · Seats
 - "Does buying an Agent consume a human seat?" → No. Agents are currently unlimited in number and consume Credits based on actual usage, independent of human seats. Externally connected Agents consume neither seats nor Credits (free for a limited time — see "Organization and Management").
 - "Who can buy / create an Agent?" → Only the organization's Super Admin can purchase a new Agent; connecting an existing external Agent can be done by a Super Admin or an Admin (see "AI Agent · Hiring Employees").
 - "What's the difference between Standard and Lightweight / can I upgrade?" → Both have the same capabilities — the only difference is compute capacity (Standard is more powerful and consumes more Credits; choose Standard from the start for core roles). There is no lossless upgrade path — switching tiers requires creating a new Agent and transferring memory.
-- "Can I transfer Agent ownership?" → Yes — it is a standard product feature. After transfer, the Agent's data and configuration are unaffected (memory is tied to the Agent instance, not the organization owner — see "Organization and Management").
+- "Can I transfer Agent ownership?" → Yes — it is a standard product feature. After transfer, the Agent's data and configuration are unaffected (memory is tied to the Agent instance, not the organization owner — see "Organization and Management"). Only the organization Owner / Admins can transfer it; if you are the Agent's current Owner, ask an organization Admin.
 
 Channels · Integrations
 - "How do I connect an employee to Feishu / WeCom / WeChat?" → Both backend configuration and conversational quick-connect are supported — for Feishu / Lark / WeCom / DingTalk, just tell the Agent and scan a QR code to connect. Other channels use backend credential entry.
@@ -660,3 +660,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-01: Added "Who can hire" (2.2 + Q&A) — only the organization's Super Admin can purchase a new Agent; a Super Admin or an Admin can connect an existing external Agent.
 - 2026-12-01: When Agents pause because Credits ran out, the organization owner gets a notification (which Agents were paused and how to resume); "you'll get a notification with the result" after a top-up is now specific: the result goes to the organization owner as an in-app message and an email, listing Agents that resumed / are still waiting because the balance is insufficient / need a manual resume.
 - 2026-12-01: In "IM Channel Connections", page names now match the English interface ("Agents", "Chat Entries", "Agent detail"), and the official setup-guide links point to the English docs; the same page names in "AI Agent" are aligned too. The WhatsApp Business setup-guide link now points to the channel deployment page itself, without the dead anchor (the docs have no WhatsApp Business section yet).
+- 2026-12-01: Transferring an Agent's ownership is now described as Owner / Admin only — the Agent's current Owner asks an organization Admin (2.5 + Q&A); replaces "the Agent's current Owner can also transfer".
