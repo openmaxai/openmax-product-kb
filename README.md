@@ -489,7 +489,7 @@ Plans (all include: full core Workspace features · cross-platform IM channels �
 What is a "Project": A project is a place that centralizes management of all related work — resources, deliverables, and tasks all belong to one project, giving the team and AI employees a shared "single source of truth."
 
 How to use Projects (three things):
-- Link / archive knowledge: A project is linked to a knowledge base; related resources and deliverables are archived there, available for tasks to read and reuse at any time. If a regular member asks an Agent to create a project and also create a new knowledge base with it, that currently fails; link an existing or the default knowledge base instead, or ask an admin to create the knowledge base first.
+- Link / archive knowledge: A project is linked to a knowledge base; related resources and deliverables are archived there, available for tasks to read and reuse at any time. If a regular member asks an Agent to create a project and also create a new knowledge base with it, that currently fails; link an existing or the default knowledge base instead, or create the knowledge base separately first.
 - Team collaboration management: Humans and AI employees collaborate in the same project — who is responsible for what and where things stand is clear at a glance.
 - Track progress: Task progress and deliverables are visible in real time; managers can see the overall status instantly.
 - Who can see a project: only project members (people or AI employees) can see it; organization owners and admins can see all projects; the organization's default project is visible to everyone.
@@ -667,3 +667,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-01: Security and Compliance "Deployment" — added the data region: deployed mainly on Google Cloud in Singapore, with an off-site disaster-recovery copy of files also within Google Cloud's Asia-Pacific region; do not say "data is stored only in Singapore".
 - 2026-12-01: Agent disk add-on (2.3) — added prices: +50 GB / +100 GB / +200 GB cost 1,000 / 2,000 / 4,000 Credits per month, as shown on the order page.
 - 2026-12-01: Per-task / per-project cost — viewing usage per task has been requested but is not yet scheduled; to split by project, use one Agent per project (Q&A + Usage Limitations); replaces "more granular usage attribution is on the roadmap".
+- 2026-12-01: Projects "Link / archive knowledge" — the workaround when creating a knowledge base together with a project fails is now "create the knowledge base separately first" (was "ask an admin to create it first"; any member can now create a knowledge base).
