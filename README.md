@@ -281,6 +281,7 @@ The two options are independent — when helping a customer decide, ask two ques
 - Steps: ① Workspace → Agents → Agent detail → Chat Entries → WhatsApp card → click "Connect" → the backend prepares the session and generates a QR code (refreshes every 15 seconds); ② On your phone: WhatsApp → your profile picture in the bottom right → Linked Devices → "Link a Device" → scan the QR code displayed in Workspace; ③ Once connected, the card shows "Connected."
 - Bind Owner (critical action): Using your own WhatsApp, find the phone number the bot is linked to and send the first message to complete initial contact → you become the Owner (admin) of that bot.
 - Group chats / allowlist: By default, only the Owner can chat. To open access, choose one of two modes — Allowlist (allow specific numbers only) / Open (anyone). To change: just tell the Agent, e.g. "allow all colleagues to DM you", "enable this group", or "set DM policy to Allowlist / Open".
+- Adding the Agent to a group: The Agent cannot join a group through an invite link for now — ask a group admin to add the Agent's number to the group directly.
 - Pitfalls: This is a non-official connection using the WhatsApp Web "Linked Devices" protocol — it violates WhatsApp's ToS and carries a risk of account suspension. This is precisely why a dedicated account must be used (if it gets suspended, the impact is minimal). The phone being offline for an extended period will break the connection.
 
 #### WhatsApp Business Official API (~5 min)
@@ -680,3 +681,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-01: Browser extension attachments — can be added to every message (including follow-ups while a task runs), up to 8 items per message (selected quoted text counts as 1), about 5 MB in total; replaces "up to 8 files and 5.25 MB per task, sent with the first message".
 - 2026-12-01: Added a Q&A on browser requirements for the browser extension — Zylos Browser requires Chrome 140 or later; if connecting fails, update Chrome to the latest version first.
 - 2026-12-01: Usage Limitations — added two connector status lines: a read-only database connector is in development (release to be announced; export data to files for the Agent meanwhile); the Shopee connector has passed the platform's review and is being configured for launch.
+- 2026-12-01: WhatsApp Personal — added "Adding the Agent to a group": the Agent cannot join via a group invite link; a group admin adds the Agent's number directly.
