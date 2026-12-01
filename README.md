@@ -95,7 +95,7 @@ Answer principles: Responses vary by user state (paid / trial · team size · pa
 
 ### 2.3 Cloud Runtime and Storage
 - Employees run in the cloud, ready out of the box: Each AI employee is automatically provisioned with a cloud workspace — no need to set up your own servers. System disk: 30 GB for Lightweight / 60 GB for Standard.
-- Agent disk add-on: If the system disk is not enough, the organization Owner can buy an extra 50 / 100 / 200 GB on the Agent detail page under "Agent disk". It is charged monthly in Credits and takes effect in about 5 minutes; the price is as shown on the order page. (This is one Agent's system disk; the organization file space is separate and expands automatically for free — see "Knowledge Base".)
+- Agent disk add-on: If the system disk is not enough, the organization Owner can buy an extra 50 / 100 / 200 GB on the Agent detail page under "Agent disk". It is charged monthly in Credits — +50 GB / +100 GB / +200 GB cost 1,000 / 2,000 / 4,000 Credits per month — and takes effect in about 5 minutes; the order page shows the final price. (This is one Agent's system disk; the organization file space is separate and expands automatically for free — see "Knowledge Base".)
 - Persistent memory · no amnesia across channels: Working memory is tied to the organization and grows smarter with use — switching to any channel (Feishu, WeChat, etc.) does not lose previous context.
 
 ### 2.4 Agent States: Running / Hibernating / Deleted
@@ -665,3 +665,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-01: Alipay — the international edition is priced in USD; Alipay charges in RMB and the actual RMB amount is as shown on the Alipay payment page (Quick start, Plans · payment methods).
 - 2026-12-01: Updated the "Can I get an invoice?" Q&A — on the international edition, the organization Owner downloads Invoices for online payments under "Account → Billing" (fill in billing details once, then every payment is invoiced automatically; dates in UTC; not emailed; the old "Receipts" column is removed); USD payments are collected by OPENMAX PTE. LTD. with no Chinese 6% VAT, and invoices for Singapore customers do not add 9% GST; Chinese VAT special invoices add 6% VAT on top of the plan price, borne by the customer. Replaces "platform receipts are still available".
 - 2026-12-01: Security and Compliance "Deployment" — added the data region: deployed mainly on Google Cloud in Singapore, with an off-site disaster-recovery copy of files also within Google Cloud's Asia-Pacific region; do not say "data is stored only in Singapore".
+- 2026-12-01: Agent disk add-on (2.3) — added prices: +50 GB / +100 GB / +200 GB cost 1,000 / 2,000 / 4,000 Credits per month, as shown on the order page.
