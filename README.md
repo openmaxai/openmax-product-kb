@@ -19,7 +19,7 @@ Answer principles: Responses vary by user state (paid / trial · team size · pa
 
 ① Choose a Plan & Pay (for detailed pricing → see "Subscriptions and Plans")
 - After registering (Google one-click / email verification code), go to the "Subscription Plans" page and select a plan (Standard $449 / Flagship $899 / Enterprise – custom pricing). See "5 Subscriptions and Plans" for details.
-- Payment method (common mistake): Paid plans use Stripe card (USD) or Alipay (the international edition is priced in USD; Alipay charges in RMB, and the actual RMB amount is as shown on the Alipay payment page). ⚠️ Alipay / credit cards enable auto-renewal by default; WeChat Pay does not support auto-renewal — you must renew manually before expiry. WeChat Pay users should make a note of their renewal date.
+- Payment method (common mistake): Paid plans use Stripe card (USD) or Alipay (the international edition is priced in USD; when you choose Alipay, a note below the payment button reads "Alipay payments are charged in CNY. The final amount is shown on the Alipay page." We can't give an exact CNY amount before payment). ⚠️ Alipay / credit cards enable auto-renewal by default; WeChat Pay does not support auto-renewal — you must renew manually before expiry. WeChat Pay users should make a note of their renewal date.
 - Completion indicator: plan status shows "active" and Credits are credited to the account.
 
 ② Create an Agent: Name / Type / Allowlist (details → "AI Agent")
@@ -684,3 +684,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-01: Scheduled sleep prerequisite is now "a self-deployed Agent first needs its openmax component upgraded to the latest version" (2.4 + Q&A); replaces "the Agent needs to be on the latest version".
 - 2026-12-01: Troubleshooting "Bot slower than GPT" — the speed-up tip now only suggests switching to a lighter model (the Agent's owner, Super Admins and Admins can switch it); removed "lower reasoning depth".
 - 2026-12-02: Quick start ⑤ and 2.6 group modes now use the current product names "Smart reply" / "Mention only" (replaces "smart group chat mode" / "mention mode"); added that the default is mention-only, replying to its message counts as an @, the mode is set per Agent per group, and it is changed in the Agent's group chat settings under the Workspace group info; removed the unverified "send @Employee enable / disable smart group chat mode" toggle; the WeCom section now says "Smart reply" is not supported.
+- 2026-12-02: Alipay — when you choose Alipay, a note below the payment button reads "Alipay payments are charged in CNY. The final amount is shown on the Alipay page." We can't give an exact CNY amount before payment (Quick start).
