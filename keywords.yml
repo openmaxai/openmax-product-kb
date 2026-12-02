@@ -111,16 +111,13 @@ sections:
   "Telegram（5–8min·最简单·官网推荐首次用户优先选）":
     strong: [telegram, 电报, tg]
 
-  "WhatsApp（两种接入，按需求二选一）":
-    strong: [whatsapp]
+  "WhatsApp（扫码接入）":
+    strong: [whatsapp, whatsapp business, whatsapp官方, business api]
     weak: [封号, ban]
 
   "WhatsApp 个人版（非官方 · 扫码 · 约 5min）":
     strong: [whatsapp个人版, whatsapp personal]
     weak: [封号, 副号]
-
-  "WhatsApp Business 官方 API（约 5min）":
-    strong: [whatsapp business, whatsapp官方]
 
   "Microsoft Teams（企业级 · 最重，约 15–20min）":
     strong: [teams, microsoft teams]
