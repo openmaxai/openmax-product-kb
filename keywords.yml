@@ -162,7 +162,7 @@ sections:
     weak: [用完, 消耗, 计费, billing, usage, run out]
 
   "6 集成 / 应用连接器（Application Connectors）":
-    strong: [连接器, 应用连接, 集成, 自定义连接器, notion, crm, mcp, openapi, swagger, connector, integration, custom connector, tiktok ads, 腾讯广告, tencent ads, google workspace]
+    strong: [连接器, 应用连接, 集成, 自定义连接器, notion, crm, mcp, openapi, swagger, connector, integration, custom connector, tiktok ads, 腾讯广告, tencent ads, google workspace, tiktok, 抖音, shopee, amazon, shopify, google ads, youtube, meta, 企业邮箱, imap]
     weak: [对接系统, 第三方, api, third-party]
 
   "组织与存储":
