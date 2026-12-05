@@ -509,7 +509,7 @@ Pricing · Payment
 - "Will the trial auto-charge me / do I need to add a card?" → Trials are opened for you by Sales; check with your sales rep how the trial is set up and how it converts to paid afterwards (see "Subscriptions and Plans · Trial Period").
 - "Can I get an invoice?" → Yes. For online payments on the international edition (card / Alipay), the organization's Super Admin downloads the Invoice themselves: under "Account → Billing", click "Download Invoice" in the Invoice column next to each payment. Invoices can be downloaded only for payments made after 20:09 on 2026-11-13 (Beijing time); earlier payments have no download button — contact us if you need an Invoice for one. Before the first download, fill in your billing details once (name and email required; company name and address optional — a tax ID can be included in the address); after that, an Invoice is issued automatically for every payment. Issued Invoices cannot be changed — updated billing details apply only to Invoices issued afterwards. Invoice dates use UTC (a payment made before 8:00 a.m. Beijing time shows the previous day's date); we do not email Invoices — they can only be downloaded from the page; the former "Receipts" column on the billing page has been removed; only the Super Admin can see the "Billing" page — other members should ask the Super Admin to download. USD payments are collected by the Singapore entity OPENMAX PTE. LTD. and do not involve China's 6% VAT; invoices for Singapore customers do not add 9% GST. If you need a Chinese VAT special invoice (增值税专用发票), 6% VAT is added on top of the plan price and borne by the customer (no VAT is added if you don't need the invoice); contact Sales for RMB corporate payment and invoicing.
 - "Do I get a reward for referring a friend?" → Yes. Contact your sales representative directly to get the Referral policy and Referral rewards.
-- "My budget is limited / I need a more flexible plan?" → Leave your contact details and requirements and our sales team will get in touch, or contact us directly on WhatsApp.
+- "My budget is limited / I need a more flexible plan?" → Leave your contact details and requirements and our sales team will get in touch, or email contact@openmax.com.
 - "Is there a China / mainland version, and is it cheaper?" → Currently only the international version is available.
 
 Credit (Credits)
@@ -599,7 +599,7 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - Sensitive operations (data deletion / export / migration / ownership changes when the current Super Admin cannot log in) → escalate to customer support for verification; if the Super Admin can log in, they transfer it themselves in Organization Settings.
 - Complaints / clearly distressed users → escalate to human support.
 
-> Entry points: email contact@openmax.com (official external contact) / WeChat community / contact the team via the official website / submit a support ticket.
+> Entry point: email contact@openmax.com (official external contact).
 
 ## Guardrails · Agent Guardrails (What We Do Not Do)
 
@@ -700,3 +700,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-05: Scheduled sleep is available only for platform-hosted Agents; self-deployed / external Agents are not supported yet (2.4 prerequisite, Q&A); the old "a self-deployed Agent first needs its openmax component upgraded" is void, and the 12-01 changelog entry was shortened accordingly.
 - 2026-12-05: "Can't find the renewal button" now follows Workspace — it is under "Account → Subscription" (or the manage button on the plan card at the bottom of the sidebar); if you can't see it you don't have permission, ask your Super Admin; removed the corporate / offline billing switch (a Dashboard rule).
 - 2026-12-05: 2.4 Scheduled sleep — template entry now follows the live path (template library at the bottom of the page when there are no automations; start-from-template at the top right otherwise), with the owner requirement added; other automations during sleep are now started as usual and handled after resume, and a run not finished within 24 hours is ended, the automation paused and its owner notified (replaces "queued, failed after 24 hours"); not enough Credits at resume now sends a direct message to the run's owner in the Notification Center.
+- 2026-12-05: The only external contact is now contact@openmax.com; removed WeChat community, website contact, support tickets and WhatsApp.
