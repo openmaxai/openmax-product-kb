@@ -178,12 +178,12 @@
 | 钉钉 | 对话式快连（说一句） | ~3min | 否（扫码） | ✅ @Bot |
 | 微信 | 后台扫码 | ~2min | 否（扫码） | — 私聊 |
 | Lark | 对话式快连 / 扫码 | ~2min | 否（扫码） | ✅ Add Bot |
-| Telegram | BotFather 建 Bot 填 Token | 5–8min | Bot Token | ✅ 拉进群即可 |
+| Telegram | BotFather 建 Bot 填 Token | 5–8min | Bot Token | ✅ 需 owner 放开 |
 | WhatsApp 个人版 | 扫码（专用副号） | ~5min | 否（扫码） | ✅ |
 | Teams | Azure 建 Bot（最重） | 15–20min | 4 项凭证 | 频道智能模式 |
 | Slack | AI agent 模板建 App | 3–5min | 2 个 Token | ✅ 频道 |
 | Discord | 建 Bot 开 Intent | ~8min | Bot Token | ✅ 服务器 |
-| LINE | 建 Messaging API channel | 5–10min | Token+Secret | — |
+| LINE | 建 Messaging API channel | 5–10min | Token+Secret | ✅ 需先登记 |
 | Zalo 官方 | Bot Platform 建 Bot | ~5min | Bot Token | ✅ |
 | Zalo 个人版 | 对 Agent 说安装 + 扫码 | ~2min | 否（扫码） | ✅ |
 
@@ -262,7 +262,7 @@
 - ① 创建 Bot（BotFather）：Telegram 搜 @BotFather → 发 `/newbot` → 输入 Bot 名称（显示名，如 `My OpenMax`）→ 输入 Bot 用户名（必须以 bot 结尾，如 `my_openmax_ai_bot`）→ BotFather 返回 Bot Token（格式形如 `110201543:AAHdq...`）→ 复制保存。
 - ② 在 OpenMax 连接：登录 Workspace → Agent 管理 → agent 详情 → 下方 「对话入口」 → 找到 Telegram 卡片 → 粘贴 Bot Token → 点 连接（系统自动校验 Token 并完成连接）。
 - ③ 开始使用：Telegram 搜你创建的 Bot 用户名（如 `@my_openmax_ai_bot`）→ 点 Start 或发 `/start` → 发任意消息，AI 员工立即响应。
-- 群聊：把 Bot 加进 Telegram 群组即可，群内成员都能与 AI 对话（无需额外白名单）。
+- 群聊：由 owner 本人把 Bot 拉进 Telegram 群，这个群会自动登记为「仅 owner 可用」。要让其他成员也能用，请 owner 告诉 Bot 放开这个群（成员要先在群里发过一条消息，才能被加进白名单）。不是 owner 拉 Bot 进群的，不会自动登记，Bot 会私聊通知 owner 决定。群里默认只回复 @ Bot 的消息。
 - 常见坑：① Bot 不回复 → 查 Token 是否正确、到 Workspace 看连接状态；② 回复很慢 → 查网络（Telegram 需稳定网络）；③ 想换 Bot → 在 Workspace 断开旧连接、建新 Bot 后重新绑定。Token 等同密码，切勿泄露。
 
 ### WhatsApp（扫码接入）
@@ -321,7 +321,7 @@ WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入。WhatsA
 - 要填的值：Channel Access Token（长期）+ Channel Secret；连接后 OpenMax 会自动给你一个 Webhook 网址，需要回填到 LINE。
 - 步骤：① 在 manager.line.biz 打开 / 新建 OA → 设置 → Messaging API → 启用 → 选或建 Provider；② 到 developers.line.biz 对应通道里复制 Channel Secret，并签发长期 Channel Access Token；③ 回 OpenMax 对话入口 → LINE → 填这两个值 → 连接 → 卡片给出一个 Webhook 网址、复制；④ 把这个网址粘回 developers.line.biz 的 Webhook 设置 → 保存 → 打开「Use webhook」；再到 manager.line.biz 把「自动回复消息」关掉（否则 LINE 会抢先自动回、把 AI 挡掉）；⑤ 扫 OA 二维码或搜 @ID 加好友 → 发消息即可。
 - Owner：第一个给该账号发私信的用户 = 管理员（完整权限）。
-- 群聊：官方未提供群聊访问名单（白名单）设置。
+- 群聊：支持（私聊、群聊都已实测可用）。拉群前先在 manager.line.biz「帐号设定 → 功能切换 → 加入群组或多人聊天室」改为接受邀请——默认不接受，不改的话机器人进群后会立刻自动退群。邀请后看群人数是否 +1，确认机器人真的在群里，再请管理员（Owner）让 Bot 登记这个群：没登记的群一律不回复，Owner @ 也不回。群里没有「仅 @ 才处理」的开关，机器人只在被 @、@所有人或明显向它提问时回复；一个群只能有 1 个官方账号。
 - 常见坑：① bot 不回 → 确认开了「Use webhook」、Webhook 网址和卡片完全一致、且关了自动回复；② 突然不回 → Channel Access Token 可能失效 / 被重签，重签长期令牌再连；③ 两个值都是密钥、别外泄。（发图 / 视频 / 语音 / 文件开箱即用，语音自动转写。）
 
 ### Zalo（两种接入）
@@ -688,3 +688,4 @@ Agent · 席位
 - 2026-12-04：安全与合规——删去具体的加密和凭证存储细节（第 6 节「鉴权与安全」、第 10 节「可以对客讲的安全要点」），改为「具体加密细节由团队书面确认后回复」；第 10 节「对客核心口径」和 Q&A「数据安全吗」里的传输加密说法也改为同一句；第 10 节核心数据安全立场删去「AI 只做推理，不摄取、不存储」，「不拿客户原始数据训练模型」改为「不拿客户数据训练模型」。认证状态那句不变。
 - 2026-12-05：故障排查「被限流」两条改为上游模型服务临时限流的说法和话术（提醒客户重发），删去「套餐用量已达上限」「日限流 / 周限流」「建议升级套餐」。
 - 2026-12-05：续费与到期——删去 Workspace 到期「服务留 1 天 / 7 天内续费可恢复 / 数据保留 14 天」，改为续费失败后进入保留期、保留期内续费可继续用、过期删除且数据无法恢复（2.4 生命周期、到期宽限、Q&A）；「暂不续费保留记忆、日后无缝续用」改为「想多保留一段时间请在到期前联系我们」；关闭自动续费改为「没有单独开关，由组织超级管理员在『账户管理 → 订阅』点『取消订阅』」，删去「找不到开关或对公付款联系客服协助关闭」和「关闭自动续费 ≠ 取消订阅」的区分；取消订阅入口页面名对齐为「账户管理 → 订阅」。
+- 2026-12-05：Telegram 群聊改为按实测——owner 拉 Bot 进群后群自动登记为「仅 owner 可用」，要 owner 让 Bot 放开，群里默认只回 @（原「拉进群即可、无需白名单」作废）；LINE 群聊改为已支持、群要先登记（含 OA 接受入群设置）；速查表两行同步。
