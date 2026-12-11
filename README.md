@@ -430,7 +430,11 @@ Plans (all include: full core Workspace features · cross-platform IM channels �
 
 ### 6.2 Computer Use: let your Agent operate your Mac
 
-- Coming soon (macOS), no launch date yet; Windows and remote computers are not supported. If you'd like to try it early, contact your sales representative; if you have a specific use case (for example, operating a particular desktop app on your computer), tell your sales representative and we'll evaluate it.
+- Availability: available now (international version only, macOS); not available in the China version.
+- What it does: your Agent operates your Mac — taking screenshots to see the screen, clicking, dragging, scrolling, typing, pressing keyboard shortcuts, and switching between and viewing open apps.
+- Typical uses: desktop apps with no web version or API, such as WeChat, the Lark / Feishu desktop app, Excel, Keynote, and Finder, plus tasks that have to be done on your own computer.
+- How to install: download and install OpenMax Computer Use (a menu bar app) on your Mac, sign in with your Workspace account, then pair it with your Agent; your Agent sets itself up automatically during pairing. Download: https://github.com/zylos-ai/openmax-computer-use-releases/releases/latest (choose the Apple silicon or Intel package for your Mac). Requires macOS 14 or later; Windows and Linux are not supported.
+- Limitations: Mac only; your Mac must be on, online, and the app running; on first use you need to grant "Screen Recording" and "Accessibility" permissions in System Settings; you can pause or unpair at any time, and you can disconnect authorized devices in Workspace; results are still being improved and complex operations may be unstable, so start with simple tasks.
 
 ## 7 Organization and Management
 
@@ -449,7 +453,7 @@ Plans (all include: full core Workspace features · cross-platform IM channels �
 
 ### Account & Settings / Data Migration
 - Login methods: email + password (a forgotten password can be recovered by email) / email verification code / Google one-click login. Using a company account (not a temporary account) is recommended — it ensures Agent data and configurations are properly attributed, with no migration needed if you switch to a paid plan.
-- Mobile: The Workspace is mobile-optimized for phone browsers. There is currently no mobile or desktop app; on a phone, open Workspace in the browser. No release date yet.
+- Mobile: The Workspace is mobile-optimized for phone browsers. There is currently no mobile or desktop app (Computer Use is a menu bar tool that lets your Agent operate your Mac, not a Workspace app; see 6.2); on a phone, open Workspace in the browser. No release date yet.
 - Account operations:
   - Transfer ownership: A standard product feature — after transfer, the Agent's data and configuration are unaffected (memory is tied to the Agent instance, not to any individual).
   - Change email / update domain: The specific process and its impact on channel connections and subscriptions should be confirmed with customer support (not hardcoded here from memory).
@@ -559,7 +563,7 @@ Channels · Integrations
 - "Can the Agent operate a system / back office that has no connector?" → If the system has a web version, use the browser extension — the Agent operates it in your signed-in Chrome (see 6.1). If the system has an open API, you can also build a custom connector (see section 6).
 - "Can the Agent operate my browser?" → Yes. Install the Zylos Browser extension and connect it to your Agent (see 6.1).
 - "Can you download reports or pull data from TikTok Shop / Amazon seller centers for me?" → The browser extension can go into the seller center to view and organize data (see 6.1); report files downloaded on the web page are not passed to the Agent automatically, so upload them again yourself.
-- "Can you operate desktop apps like WeChat or Excel on my computer?" → Computer Use (macOS) is coming soon, no launch date yet. If you'd like to try it early, contact your sales representative; if you have a specific use case (for example, operating a particular desktop app on your computer), tell your sales representative and we'll evaluate it (see 6.2).
+- "Can you operate desktop apps like WeChat or Excel on my computer?" → Yes, with Computer Use; currently Mac only (international version only, see 6.2).
 - "Can the Agent keep running in my browser on its own?" → By default it only works when you send a message. Only after you turn on "Allow Agent to start tasks" in the extension can the Agent start tasks on its own, for the duration you choose; you can turn it off at any time (see 6.1).
 
 Knowledge Base · Projects
@@ -733,3 +737,4 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - 2026-12-09: 2.4 Scheduled sleep — added a second way in: "Scheduled sleep" next to "Pause" / "Resume" at the top of the Agent detail page opens a new automation from the template with this Agent selected (the Automation → template path still works; Q&A updated). WeChat channel — added that WeChat does not let bots message users who haven't sent anything for a long time, so usage / disk / expiry reminders may not arrive; send your Agent a message every so often, and reconnect a disconnected channel.
 - 2026-12-11: "Member Seats and Agent Slots" — added a line: the Free plan allows up to 10 members; Agents don't take a seat.
 - 2026-12-11: "Roles and permissions" — removed "the 'organization owner' mentioned in some system notifications is the Super Admin"; system notifications now use "Super Admin".
+- 2026-12-11: 6.2 Computer Use is now available (international version only, macOS; not in the China version) — added what it does / typical uses / how to install (download from the latest GitHub release) / limitations; the earlier "coming soon, no launch date; contact sales to try it early" is withdrawn. Q&A "Can you operate desktop apps like WeChat or Excel on my computer?" now answers yes, currently Mac only. "Mobile" — added a note that Computer Use is a menu bar tool that lets your Agent operate your Mac, not a Workspace app.
