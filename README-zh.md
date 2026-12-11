@@ -153,7 +153,7 @@
 ## 3 IM 渠道连接
 
 - 回答口径（重要）：客户说「帮我连 XX」时，直接按最快的方式来、不要罗列方案 123。企业微信 / 飞书 / 钉钉 / Lark 这 4 个渠道 agent 自带对话式快连能力——客户一提出，agent 就直接发起快连：先请用户点击确认，agent 随即发出二维码，用户扫码即完成连接，无需进后台。其余渠道再走后台配置。
-- 支持渠道（12）：国内 飞书 · 企业微信 · 钉钉 · 微信；国际 Lark · Telegram · WhatsApp · Microsoft Teams · Slack · Discord · LINE · Zalo。WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入（WhatsApp Business API 暂不支持）；Zalo 含官方 / 个人两种接入。
+- 支持渠道（12）：国内 飞书 · 企业微信 · 钉钉 · 微信；国际 Lark · Telegram · WhatsApp · Microsoft Teams · Slack · Discord · LINE · Zalo。WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入（WhatsApp Business API 不能作为对话入口；连接器里的 WhatsApp 可以用自己的 Cloud API 凭据让 Agent 主动发消息和查询，收不到新消息，未经真实账号验证）；Zalo 含官方 / 个人两种接入。
 - 两种连接方式：
   - ① 传统后台配置（现已支持）——在后台填 token / 授权 / 扫码，下方分渠道逐步讲的就是这种。
   - ② 对话式快连（现已支持·飞书 / 钉钉 / Lark / 企业微信）——不用进后台、不用手动填凭证，直接在对话里完成：
@@ -267,7 +267,7 @@
 - 常见坑：① Bot 不回复 → 查 Token 是否正确、到 Workspace 看连接状态；② 回复很慢 → 查网络（Telegram 需稳定网络）；③ 想换 Bot → 在 Workspace 断开旧连接、建新 Bot 后重新绑定。Token 等同密码，切勿泄露。
 
 ### WhatsApp（扫码接入）
-WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入。WhatsApp Business API 暂不支持。
+WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入。WhatsApp Business API 不能作为对话入口；连接器里的 WhatsApp 可以用自己的 Cloud API 凭据让 Agent 主动发消息和查询，收不到新消息，未经真实账号验证。
 
 #### WhatsApp 个人版（非官方 · 扫码 · 约 5min）
 - 📖 官方接入教程：https://openmax.com/zh-Hans/docs/getting-started/channel-deployment/#whatsapp
@@ -551,7 +551,7 @@ Agent · 席位
 渠道 · 集成
 - "怎么把员工接到飞书 / 企微 / 微信？" → 后台配置和"对话式快连"都支持——飞书 / Lark / 企微 / 钉钉可直接跟 Agent 说一句就扫码连上，其他渠道走后台填凭证。
 - "能建群让大家一起用吗？" → 大多数渠道支持群聊（把 bot 拉进群 / @ 它）。
-- "WhatsApp / Zalo 会不会封号？" → Zalo 官方接入不会；WhatsApp 扫码接入和 Zalo 个人版走的是非官方协议、有封号风险，务必用专用副号、勿用主号。WhatsApp Business API 暂不支持。
+- "WhatsApp / Zalo 会不会封号？" → Zalo 官方接入不会；WhatsApp 扫码接入和 Zalo 个人版走的是非官方协议、有封号风险，务必用专用副号、勿用主号。WhatsApp Business API 不能作为对话入口；连接器里的 WhatsApp 可以用自己的 Cloud API 凭据让 Agent 主动发消息和查询，收不到新消息，未经真实账号验证。
 - "能连我的 CRM / Notion / 其他系统吗？" → 平台内置 1000+ 应用连接器，在「连接器」点一下、按提示授权一次建好连接，再在连接上点「授权给 Agent」即可用，无需研发对接（Notion 等已验证可用；各类 CRM 等主流工具持续接入，具体以官方目录为准；目录里多数连接器没有逐一实测，接入前先用你的账号试通）；目录里没有的可自建自定义连接器（粘贴一段 JSON 清单，界面和后端都没有限定只有管理员才能加）。
 - "支持 MCP（Model Context Protocol）吗？" → 可以在添加自定义连接器时选「MCP 服务器」接入（填 https 地址）。接好后显示「活跃」只表示保存成功，能不能用，请让 Agent 实际调用一次确认。目录外的其他系统走自定义连接器（粘贴 JSON 清单）接入（详见「集成 / 应用连接器」「使用限制」）。
 - "浏览器插件里怎么给 Agent 传文件？网页上下载的文件会自动给 Agent 吗？" → 在插件里可以点「+」、拖拽或粘贴添加附件，常见文件都支持（Excel、CSV、PDF、图片等）。每条消息都能带附件，任务进行中追加的消息也可以；每条最多 8 项（页面上选中的文字引用也算 1 项），合计约 5 MB。网页上下载的文件目前不会自动交给 Agent，需要再手动上传一次；自动回传在规划中，暂无上线时间。
@@ -738,3 +738,4 @@ Agent · 席位
 - 2026-12-11：「成员席位与 Agent 槽位」新增一行：免费版最多 10 位成员，Agent 不占名额。
 - 2026-12-11：「角色与权限」删去「部分系统通知里写的『组织所有者』，就是组织超级管理员」——系统通知已统一用「组织超级管理员」。
 - 2026-12-11：6.2 Computer Use 改为已上线（仅国际版 macOS，中国版暂不支持），补能做什么 / 典型场景 / 怎么装（下载地址为 GitHub 发布页最新版）/ 限制；原「即将推出，暂无上线时间；想提前试用联系销售」作废；Q&A「能帮我操作电脑上的微信 / Excel 这类桌面软件吗？」改为可以、目前只支持 Mac；「移动端」补注：Computer Use 是让 Agent 操作你 Mac 的菜单栏小工具，不是 Workspace 客户端。
+- 2026-12-11：「WhatsApp Business API 暂不支持」改为：WhatsApp Business API 不能作为对话入口；连接器里的 WhatsApp 可以用自己的 Cloud API 凭据让 Agent 主动发消息和查询，收不到新消息，未经真实账号验证（IM 渠道连接、WhatsApp、Q&A）。
