@@ -164,7 +164,7 @@
     目前覆盖 飞书 / 钉钉 / Lark / 企业微信，其他 IM 渠道陆续支持中。
 - 连接前的准备：备好该渠道的账号 + 管理员权限、能拿到接入凭证（token / 授权 / 扫码）；个别渠道需专用副号（WhatsApp、Zalo 非官方，勿用个人主号）。
 - 一个 Agent 接几个渠道 / 一个应用能绑几个 Agent：① 一个 Agent 可以同时接多个不同渠道（比如飞书和企业微信一起接）；② 同一个渠道里，一个 Agent 只能绑一个应用或一个号；③ 一个飞书应用、一个企业微信应用、一个个人微信号，只能绑一个 Agent。两个 Agent 都要接飞书，就各建一个飞书应用；企业微信同理，各建一个企业微信应用；个人微信需要换一个号。
-- ⭐ 先找到「对话入口」在哪（下文各渠道说的「进对话入口」都是这个位置）：登录 Workspace → Agent 管理 → 点进目标 agent → 点 「配置」 → 向下滑到「对话入口」 区块 → 里面是所有渠道卡片（每张卡都带「连接 / 管理连接」按钮 + 「查看设置指南」直达官方文档）。
+- ⭐ 先找到「对话入口」在哪（下文各渠道说的「进对话入口」都是这个位置）：登录 Workspace → Agent 管理 → 点进目标 agent（打开详情抽屉）→ 点「渠道」tab（tab 行最后一个，紧挨「连接器」后面；连上渠道后会带个数，比如「渠道 2」）→「对话入口」区块 → 里面是所有渠道卡片（每张卡都带「连接 / 管理连接」按钮 + 「查看设置指南」直达官方文档）。看不到「渠道」tab：tab 行可以横向滚动，点行尾的 › 看后面被挡住的 tab。现在没有「配置」按钮了，左侧栏也没有单独的「渠道」页。注意：tab 叫「渠道」（英文界面 Channels），里面那一段的标题仍是「对话入口」（英文界面 Chat Entries），说的是同一个地方。聊天机器人的 token（比如 Telegram 的 Bot Token）不要填到「连接器」里，那是另一个功能，填进去 bot 不会回话。
 - 通用连接流程（所有渠道同一套 4 步）：① 按上面路径进入 「对话入口」 → 选渠道卡片；② 到该渠道平台拿凭证 / 授权（token 或扫码）；③ 回「对话入口」填入凭证并点连接；④ 发一条测试消息验证。（群回复范围、谁能私聊，接好后跟 Agent 说一句即可，例如「允许所有同事私聊你」「开启本群」。）
 - 耗时：因渠道而异，一般 2~10 分钟，具体见各渠道小节。
 - 连不上的排查话术见「第三部分·故障排查」。以下按渠道逐个讲（凭证 → 后台填哪 → 验证 → 常见坑）。
@@ -237,7 +237,7 @@
 - 📖 官方接入教程：https://openmax.com/zh-Hans/docs/getting-started/channel-deployment/#wechat
 - 前提：微信需较新版本——iOS 8.0.70+ / Android 8.0.69+ / 桌面版 4.1.9+；无需任何凭证，扫码即连。
 - 步骤（官网就 3 步）：
-  1. 登录 Workspace → Agent 管理 → 点进要连接的 agent → 下拉到 「对话入口」 → 选 微信 → 等系统生成二维码；
+  1. 登录 Workspace → Agent 管理 → 点进要连接的 agent →「渠道」tab →「对话入口」→ 选 微信 → 等系统生成二维码；
   2. 用手机微信扫这个二维码；
   3. 开始使用：手机微信会自动弹出「微信 ClawBot」对话页面，在里面发送任意一条消息，AI 员工立即响应 → 部署完成。
 - 提示：扫不出 / 连不上，多半是微信版本过旧，按上面的版本要求升级即可。
@@ -261,7 +261,7 @@
 - 📖 官方接入教程：https://openmax.com/zh-Hans/docs/getting-started/channel-deployment/#telegram
 - 平台入口：Telegram App 内 @BotFather（Telegram 官方机器人管理器）。无需服务器 / 代码 / 开发者账号 / API 密钥，也无需管理员权限。
 - ① 创建 Bot（BotFather）：Telegram 搜 @BotFather → 发 `/newbot` → 输入 Bot 名称（显示名，如 `My OpenMax`）→ 输入 Bot 用户名（必须以 bot 结尾，如 `my_openmax_ai_bot`）→ BotFather 返回 Bot Token（格式形如 `110201543:AAHdq...`）→ 复制保存。
-- ② 在 OpenMax 连接：登录 Workspace → Agent 管理 → agent 详情 → 下方 「对话入口」 → 找到 Telegram 卡片 → 粘贴 Bot Token → 点 连接（系统自动校验 Token 并完成连接）。
+- ② 在 OpenMax 连接：登录 Workspace → Agent 管理 → agent 详情 →「渠道」tab →「对话入口」→ 找到 Telegram 卡片 → 粘贴 Bot Token → 点 连接（系统自动校验 Token 并完成连接）。
 - ③ 开始使用：Telegram 搜你创建的 Bot 用户名（如 `@my_openmax_ai_bot`）→ 点 Start 或发 `/start` → 发任意消息，AI 员工立即响应。
 - 群聊：由 owner 本人把 Bot 拉进 Telegram 群，这个群会自动登记为「仅 owner 可用」。要让其他成员也能用，请 owner 告诉 Bot 放开这个群（成员要先在群里发过一条消息，才能被加进白名单）。不是 owner 拉 Bot 进群的，不会自动登记，Bot 会私聊通知 owner 决定。群里默认只回复 @ Bot 的消息。
 - 常见坑：① Bot 不回复 → 查 Token 是否正确、到 Workspace 看连接状态；② 回复很慢 → 查网络（Telegram 需稳定网络）；③ 想换 Bot → 在 Workspace 断开旧连接、建新 Bot 后重新绑定。Token 等同密码，切勿泄露。
@@ -273,7 +273,7 @@ WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入。WhatsA
 - 📖 官方接入教程：https://openmax.com/zh-Hans/docs/getting-started/channel-deployment/#whatsapp
 - 前提：一个已在手机安装并登录的 WhatsApp 账号。⚠️ 务必用专用副号，勿用个人主号 / 主力业务号。
 - 凭证：无（全程扫码）。
-- 步骤：① Workspace → Agent 管理 → agent 详情 → 对话入口 → WhatsApp 卡片 → 点「连接」→ 后台准备会话、生成二维码（每 15 秒刷新）；② 手机 WhatsApp → 右下角自己头像 → 已关联的设备 → 「关联设备」→ 摄像头扫 Workspace 的二维码；③ 连成后卡片显示「已连接（Connected）」。
+- 步骤：① Workspace → Agent 管理 → agent 详情 →「渠道」tab → 对话入口 → WhatsApp 卡片 → 点「连接」→ 后台准备会话、生成二维码（每 15 秒刷新）；② 手机 WhatsApp → 右下角自己头像 → 已关联的设备 → 「关联设备」→ 摄像头扫 Workspace 的二维码；③ 连成后卡片显示「已连接（Connected）」。
 - 绑定 Owner（关键动作）：用你自己的 WhatsApp 搜到 Bot 绑定的手机号，主动发第一条消息完成首聊 → 你就被绑为该 Bot 的 Owner（管理员）。
 - 群聊 / 白名单：默认只有 Owner 可对话；想放开有两种模式——Allowlist（只放指定号码）/ Open（所有人）。改法：跟 Agent 说一句即可，例如「允许所有同事私聊你」「开启本群」「把私聊改成 Allowlist / Open」。
 - 拉 Agent 进群：Agent 暂时不能通过群邀请链接进群，请群管理员直接把 Agent 的号码加进群。
@@ -334,7 +334,7 @@ WhatsApp 支持个人号和 WhatsApp Business App 号码，扫码接入。WhatsA
 - 前提：只需一个个人 Zalo 账号，无需 OA / 服务器 / 编程。
 - 凭证：Bot Token（格式 `数字ID:密钥`，在 Zalo Bot Platform → Bot 详情页）。
 - 平台入口：Zalo Bot Platform（入口以官方最新为准）。
-- 步骤：① 登录 Zalo Bot Platform → Create Bot → 名称 + 描述 → 得 Bot Token 复制保存（唯一凭证，勿分享）；② Workspace → 对话入口 →「Zalo（官方）」卡片 → Connect → 粘 Bot Token → Connect；③ Zalo 搜 Bot 名 → 发消息 → AI 回复。
+- 步骤：① 登录 Zalo Bot Platform → Create Bot → 名称 + 描述 → 得 Bot Token 复制保存（唯一凭证，勿分享）；② Workspace → Agent 管理 → agent 详情 →「渠道」tab → 对话入口 →「Zalo（官方）」卡片 → Connect → 粘 Bot Token → Connect；③ Zalo 搜 Bot 名 → 发消息 → AI 回复。
 - Owner：第一个给 Bot 发私聊的用户 = Owner（始终完整访问，不受策略限制）。
 - 群聊 / 白名单：默认仅 Owner 可聊；想放开跟 Agent 说一句即可，例如「允许所有同事私聊你」「把私聊改成 Allowlist / Open」。
 - 常见坑：不回复 → 查 Token + 连接状态；发图失败 → 图 < 10MB、JPG/PNG；Bot 发的图不显示 → 须托管在公开 HTTPS URL；别人聊不了 → 默认仅 Owner，跟 Agent 说一句即可，例如「允许所有同事私聊你」。
@@ -748,3 +748,4 @@ Agent · 席位
 - 2026-12-18：TikTok Shop 连接器上线——支持东南亚本土店授权（马来西亚、菲律宾、泰国、印尼、越南），Agent 可以查店铺、订单、商品；跨境店和其他国家暂不支持，没有日期。改了「部分平台现状」、使用限制「TikTok 连接器」两处，Q&A 新增「支持 TikTok Shop 吗？」；抖音仍暂不支持。同日 Shopee 广告（Shopee Ads）、Shopee 联盟营销（Shopee Affiliate / AMS）连接器上线：Agent 可以查询广告数据和联盟营销（达人合作）数据，适用本土店；改了使用限制「Shopee 连接器」一条。
 - 2026-12-18：2.5「移除 / 删除员工」更正「谁能删」：只有组织超级管理员 / 管理员能删，该 Agent 当前 Owner 自己删不了；原「或该 Agent 当前 Owner」作废。
 - 2026-12-18：浏览器插件 v0.20.4（配套 Agent 侧 browser-remote 0.14.1）起，Agent 能直接拿到网页上下载的文件（任意类型，单个最大约 500 MB），两边都要升级，只升一边大文件会超时或被拒；升级方法为从 GitHub 下载安装包覆盖安装；少数导出方式（新开标签页的下载、一次下载多个文件）拿不到，仍需手动上传；从应用商店安装的版本暂时还没有这项功能。改了 6.1「限制」和 Q&A「浏览器插件里怎么给 Agent 传文件？」「能帮我在 TikTok Shop / 亚马逊等后台下报表、拉数据吗？」两条；原「不会自动交给 Agent、自动回传在规划中」只适用于更早版本。
+- 2026-12-21：IM 渠道连接——更正进「对话入口」的路径：Agent 管理 → agent 详情 →「渠道」tab（最后一个，在「连接器」后面）→「对话入口」，原「点配置 → 向下滑」那一步已经没有了。补充：tab 行可以横向滚动（点 › 看被挡住的 tab）；「渠道」（tab）和「对话入口」（里面那一段）是同一个地方；聊天机器人的 token 不要填到「连接器」里。微信、Telegram、WhatsApp、Zalo（官方）几处步骤同步改路径。
