@@ -136,7 +136,7 @@ Answer principles: Responses vary by user state (paid / trial · team size · pa
 - Conversation and log viewing permissions (who can see what):
   - View your own conversations with an Agent: the left "Conversations" panel lists all conversations you participate in (open one for the full history); under "Agents" → your own Agents, there is also a "my DMs" entry point.
   - View an Agent's conversations with others: "Agents" → open that Agent → "Collaborative Conversations" — only that Agent's owner can view, and it is view-only (cannot send messages).
-  - Permissions are based on "are you the owner of this Agent", not on organizational role: a Super Admin / Admin cannot see conversations of Agents they don't own; and you can only see conversations from after you became the owner, not those from before (when a member leaves the org, their Agent is automatically transferred to the Super Admin, who then gains visibility).
+  - Permissions are based on "are you the owner of this Agent", not on organizational role: a Super Admin / Admin cannot see conversations of Agents they don't own (this refers to conversation records in the platform); and you can only see conversations from after you became the owner, not those from before (when a member leaves the org, their Agent is automatically transferred to the Super Admin, who then gains visibility).
   - ⚠️ Not currently available: an organization-wide "full conversation / audit log", and chat export / download (only Credit usage can be exported to CSV).
 
 ### 2.7 Agent-to-Agent Collaboration
