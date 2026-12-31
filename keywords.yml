@@ -190,7 +190,7 @@ sections:
     weak: [截止, 预算, deadline, budget]
 
   "10 安全与合规（尽调最常问）":
-    strong: [安全, 合规, 隐私, 训练模型, 拿去训练, soc2, iso, "27001", "27701", "42001", gdpr, 加密, 私有化, 数据驻留, security, compliance, privacy, encryption, private deployment, data residency, trained on]
+    strong: [安全, 合规, 隐私, 训练模型, 拿去训练, soc2, iso, gdpr, 加密, 私有化, 数据驻留, security, compliance, privacy, encryption, private deployment, data residency, trained on]
     weak: [数据, 尽调, data, due diligence]
 
   # ---------- Part 3 · Exception handling ----------
