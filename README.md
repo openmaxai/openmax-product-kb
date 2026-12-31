@@ -618,7 +618,7 @@ Spec Quick Reference (files / message length / response time): Files supported: 
 - Custom pricing arrangements / deep discounts / contracts / invoices / enterprise procurement / legal → escalate to Sales (public plan pricing can be answered directly — see "Subscriptions and Plans").
 - Refund requests → escalate to customer support / finance.
 - Corporate / offline billing renewal, switching payment status → escalate to customer support.
-- Deep due diligence / compliance documentation: SOC 2 reports are available on request and provided after internal review; DPA, private deployment plans → escalate to Sales + Technical.
+- Deep due diligence / compliance documentation: customer asks for a SOC 2 report → refer to Sales to register the request; the report is provided after internal review (Sales only registers the request and does not hand out the report); DPA, private deployment plans → escalate to Sales + Technical.
 - Deep vertical customization / firm commitments on "can you build feature X" → escalate to pre-sales evaluation.
 - Bot repeatedly anomalous (backend normal but frequent failures) → escalate to engineering.
 - Sensitive operations (data deletion / export / migration / ownership changes when the current Super Admin cannot log in) → escalate to customer support for verification; if the Super Admin can log in, they transfer it themselves in Organization Settings.
